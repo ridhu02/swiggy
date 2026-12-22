@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- saved from url=(0041)http://127.0.0.1:5500/Weather/swiggy.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy Campus | Campus Dineout + Pocket-First AI</title>
+<style>
+:root{--orange:#fc8019;--ink:#202124;--muted:#6b7280;--line:#e8e8e8;--bg:#fffaf6;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:24px;font-weight:900;color:var(--orange)}.logo span{color:var(--ink)}
+.nav small{color:var(--muted)}.wrap{max-width:1100px;margin:30px auto;padding:0 22px}
+.hero{background:linear-gradient(120deg,#fff0e3,#fff9f4);border:1px solid #ffe0c6;border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px;line-height:1.08}.hero p{color:#66564b;max-width:570px;line-height:1.6;margin:0}
+.hero-icon{font-size:78px}.pill{display:inline-block;background:#fff;border:1px solid #ffd5b3;color:#a64b08;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;margin-bottom:13px}
+.tabs{display:flex;gap:10px;margin:25px 0 18px}.tab{border:1px solid var(--line);background:#fff;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--orange);border-color:var(--orange);color:white}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 30px #38210d08}
+h2{margin:0 0 7px;font-size:24px}h3{margin:0 0 12px;font-size:17px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px 13px;border:1px solid #d9dce1;border-radius:10px;background:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #fc801922}
+.btn{border:0;border-radius:10px;background:var(--orange);color:white;padding:13px 18px;font-weight:800;cursor:pointer;font-size:14px}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.cafe-list{display:grid;gap:10px}.cafe{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;gap:12px;align-items:center;cursor:pointer}.cafe.selected{border:2px solid var(--orange);background:#fffaf6;padding:12px}.cafe .emoji{font-size:28px;background:#fff0e5;border-radius:10px;padding:9px}.cafe strong{display:block;font-size:14px}.cafe small{color:var(--muted)}
+.summary{background:#fff8f1;border:1px solid #ffe1c8;border-radius:14px;padding:18px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #ead9ca;font-size:14px}.summary-row:last-child{border:0}.status{color:var(--green);font-weight:800;font-size:12px;background:#e9f8ef;padding:6px 9px;border-radius:20px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.result{margin-top:16px;border:1px solid #bce5cb;background:#f2fff6;border-radius:12px;padding:15px;display:none}.result.show{display:block}.result strong{color:var(--green)}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.food{border:1px solid var(--line);border-radius:13px;padding:15px}.food .foodemoji{font-size:30px}.food h3{margin:8px 0 4px;font-size:15px}.food p{font-size:12px;color:var(--muted);margin:0 0 10px}.price{font-size:20px;font-weight:900;color:var(--green)}.tag{font-size:11px;color:var(--green);font-weight:700}
+.empty{padding:20px;border:1px dashed #ccc;border-radius:12px;color:var(--muted);text-align:center;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:23px}.hero-icon{font-size:48px}.food-grid{grid-template-columns:1fr}.nav small{display:none}.wrap{margin:18px auto}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Swiggy<span> Campus</span> 🍴</div><small>Made for campus life</small><button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button></div></header>
+<main class="wrap">
+<section class="hero">
+ <div><span class="pill">CAMPUS DINEOUT + POCKET-FIRST AI</span><h1>Good food. Great plans.<br>Student-friendly prices.</h1><p>Book a cafe room for birthdays and group hangouts, or discover meals that fit your exact budget — without surprise charges.</p></div>
+ <div class="hero-icon">🎉</div>
+</section>
+<div class="tabs"><button class="tab active" id="dineTab" onclick="showTab('dine')">🏡 Campus Dineout</button><button class="tab" id="aiTab" onclick="showTab('ai')">✨ Pocket-First AI</button></div>
+
+<section class="panel" id="dinePanel">
+ <h2>Book your campus hangout</h2><p class="sub">Choose a nearby cafe, select a room and view the sample booking price before confirming.</p>
+ <div class="grid">
+  <div>
+   <h3>1. Select a cafe</h3>
+   <div class="cafe-list" id="cafeList">
+    <div class="cafe selected" data-cafe="Campus Cafe" onclick="selectCafe(this)"><span class="emoji">☕</span><div><strong>Campus Cafe</strong><small>Cozy cafe · Demo listing</small></div></div>
+    <div class="cafe" data-cafe="The Food Junction" onclick="selectCafe(this)"><span class="emoji">🍕</span><div><strong>The Food Junction</strong><small>Group-friendly · Demo listing</small></div></div>
+    <div class="cafe" data-cafe="Coffee Corner" onclick="selectCafe(this)"><span class="emoji">🧋</span><div><strong>Coffee Corner</strong><small>Snacks &amp; beverages · Demo listing</small></div></div>
+   </div>
+   <div class="field"><label for="room">2. What do you want to book?</label><select id="room" onchange="updateSummary()"><option value="Birthday Party Room" data-price="499">Birthday Party Room — ₹499</option><option value="Private Group Room" data-price="399">Private Group Room — ₹399</option><option value="Regular Table" data-price="0">Regular Table — No room charge</option></select></div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+    <div class="field"><label for="bookDate">Date</label><input id="bookDate" type="date" min="2026-12-22"></div>
+    <div class="field"><label for="guests">Guests</label><input id="guests" type="number" min="1" max="30" value="8"></div>
+   </div>
+   <div class="field"><label for="bookTime">Preferred time</label><select id="bookTime"><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option><option>7:00 PM</option></select></div>
+   <button class="btn" onclick="bookRoom()">Check booking summary →</button>
+  </div>
+  <aside>
+   <h3>Booking details</h3>
+   <div class="summary">
+    <div class="summary-row"><span>Cafe</span><strong id="sumCafe">Campus Cafe</strong></div>
+    <div class="summary-row"><span>Room</span><strong id="sumRoom">Birthday Party Room</strong></div>
+    <div class="summary-row"><span>Sample availability</span><span class="status">Available</span></div>
+    <div class="summary-row"><span>Room charge</span><strong id="sumPrice">₹499</strong></div>
+    <div class="summary-row"><span>Guests</span><strong id="sumGuests">8</strong></div>
+   </div>
+   <div class="notice">⚠️ Prototype demo: availability and prices are sample data. A real launch needs cafe partners and live room-inventory integration.</div>
+   <div class="result" id="bookingResult"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="panel" id="aiPanel" style="display:none">
+ <h2>Eat well. Stay within budget.</h2><p class="sub">Tell Pocket-First AI how much you can spend. It will show sample meals whose final estimated amount stays within your limit.</p>
+ <div class="grid">
+  <div>
+   <div class="field"><label for="budget">Your maximum budget (₹)</label><input type="number" id="budget" min="1" value="150" placeholder="Example: 150"></div>
+   <div class="field"><label for="foodType">Food preference</label><select id="foodType"><option value="all">Anything</option><option value="north">North Indian</option><option value="south">South Indian</option><option value="snack">Snacks</option></select></div>
+   <div class="field"><label for="location">College / area (demo)</label><input id="location" placeholder="e.g. Near my college"></div>
+   <button class="btn" onclick="findMeals()">✨ Find food within my budget</button>
+  </div>
+  <aside class="summary">
+   <span class="pill">POCKET-FIRST PROMISE</span><h3>No bill shock.</h3>
+   <p style="color:#66564b;line-height:1.6;font-size:14px">The displayed final amount should include food price, applicable tax, platform fee and delivery fee before you order.</p>
+   <div class="summary-row"><span>Your budget</span><strong id="budgetLabel">₹150</strong></div>
+   <div class="summary-row"><span>Filter</span><strong>Final amount ≤ budget</strong></div>
+   <div class="notice">For this demo, meal totals are illustrative and assumed to include charges. Real checkout totals must come from restaurant and payment data.</div>
+  </aside>
+ </div>
+ <div id="mealResults"></div>
+</section>
+</main>
+<footer>Swiggy Campus prototype · Student-first food discovery · Demo data only</footer>
+<script>
+let selectedCafe='Campus Cafe';
+const meals=[
+ {name:'Dal Rice Combo',type:'north',desc:'Dal, rice and a simple side',food:89,tax:5,fee:5,emoji:'🍛'},
+ {name:'Mini Veg Thali',type:'north',desc:'Roti, sabzi, dal and rice',food:110,tax:6,fee:5,emoji:'🥗'},
+ {name:'Masala Dosa',type:'south',desc:'Crispy dosa with chutney and sambar',food:105,tax:5,fee:5,emoji:'🥞'},
+ {name:'Idli Sambar',type:'south',desc:'Soft idlis with sambar',food:75,tax:4,fee:5,emoji:'🍽️'},
+ {name:'Veg Sandwich',type:'snack',desc:'Toasted vegetable sandwich',food:80,tax:4,fee:5,emoji:'🥪'},
+ {name:'Samosa + Chai',type:'snack',desc:'A quick campus snack combo',food:55,tax:3,fee:5,emoji:'☕'}
+];
+function showTab(which){
+ const dine=which==='dine';document.getElementById('dinePanel').style.display=dine?'block':'none';document.getElementById('aiPanel').style.display=dine?'none':'block';
+ document.getElementById('dineTab').classList.toggle('active',dine);document.getElementById('aiTab').classList.toggle('active',!dine);
+}
+function selectCafe(el){document.querySelectorAll('.cafe').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');selectedCafe=el.dataset.cafe;updateSummary();document.getElementById('bookingResult').classList.remove('show')}
+function updateSummary(){
+ const room=document.getElementById('room'),option=room.options[room.selectedIndex];
+ document.getElementById('sumCafe').textContent=selectedCafe;document.getElementById('sumRoom').textContent=option.value;
+ document.getElementById('sumPrice').textContent='₹'+option.dataset.price;document.getElementById('sumGuests').textContent=document.getElementById('guests').value||'—';
+}
+function bookRoom(){
+ const date=document.getElementById('bookDate').value,guests=Number(document.getElementById('guests').value),time=document.getElementById('bookTime').value;
+ const result=document.getElementById('bookingResult');
+ if(!date||date<new Date().toISOString().slice(0,10)){alert('Please choose today or a future date.');return}
+ if(!guests||guests<1||guests>30){alert('Enter a guest count between 1 and 30.');return}
+ updateSummary();const room=document.getElementById('room').value,price=document.getElementById('room').selectedOptions[0].dataset.price;
+ result.innerHTML='<strong>✓ Demo booking summary ready!</strong><p style="margin:8px 0 0;font-size:13px">'+selectedCafe+' · '+room+'<br>'+date+' at '+time+' · '+guests+' guests<br>Sample room charge: ₹'+price+'</p><small>This is not a confirmed real-world reservation.</small>';
+ result.classList.add('show');
+}
+function findMeals(){
+ const budget=Number(document.getElementById('budget').value),type=document.getElementById('foodType').value,box=document.getElementById('mealResults');
+ document.getElementById('budgetLabel').textContent='₹'+(budget||0);
+ if(!budget||budget<1){box.innerHTML='<div class="empty">Please enter a valid budget.</div>';return}
+ const found=meals.filter(m=>(type==='all'||m.type===type)&&m.food+m.tax+m.fee<=budget);
+ if(!found.length){box.innerHTML='<div class="empty">No sample meals match this budget and preference. Try another preference or budget.</div>';return}
+ box.innerHTML='<h3 style="margin-top:25px">Meals within ₹'+budget+'</h3><p class="sub">Estimated final totals include the sample tax and fees shown below.</p><div class="food-grid">'+found.map(m=>{let total=m.food+m.tax+m.fee;return `<article class="food"><div class="foodemoji">${m.emoji}</div><h3>${m.name}</h3><p>${m.desc}</p><div class="price">₹${total}</div><div class="tag">✓ Within your budget</div><div class="notice">Food ₹${m.food} + tax ₹${m.tax} + fees ₹${m.fee}</div></article>`}).join('')+'</div>';
+}
+document.getElementById('bookDate').min=new Date().toISOString().slice(0,10);
+document.getElementById('bookDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('guests').addEventListener('input',updateSummary);
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
